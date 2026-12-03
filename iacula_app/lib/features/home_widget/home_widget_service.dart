@@ -42,17 +42,20 @@ final class HomeWidgetService {
     try {
       await _ensureInitialized();
 
-      // Write data to shared storage for native access
+      // Write data to shared storage for native access. Missing values are
+      // stored as '' because home_widget on iOS hands a Dart null to
+      // UserDefaults as NSNull, which throws a native exception and kills
+      // the app before any Dart try/catch can see it.
       await Future.wait([
         HomeWidget.saveWidgetData<String>('quote_text', card.quoteText),
         HomeWidget.saveWidgetData<String>('season', card.season),
         HomeWidget.saveWidgetData<String>('theme', card.theme),
-        HomeWidget.saveWidgetData<String?>('feast_name', card.feastName),
-        HomeWidget.saveWidgetData<String?>('image_path', card.imagePath),
-        HomeWidget.saveWidgetData<String?>('source', card.source),
-        HomeWidget.saveWidgetData<String?>(
+        HomeWidget.saveWidgetData<String>('feast_name', card.feastName ?? ''),
+        HomeWidget.saveWidgetData<String>('image_path', card.imagePath ?? ''),
+        HomeWidget.saveWidgetData<String>('source', card.source ?? ''),
+        HomeWidget.saveWidgetData<String>(
           'reference_label',
-          card.referenceLabel,
+          card.referenceLabel ?? '',
         ),
         if (intervalMinutes != null)
           HomeWidget.saveWidgetData<int>('interval_minutes', intervalMinutes),
