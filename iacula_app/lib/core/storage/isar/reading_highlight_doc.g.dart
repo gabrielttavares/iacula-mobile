@@ -7,7 +7,7 @@ part of 'reading_highlight_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetReadingHighlightDocCollection on Isar {
   IsarCollection<ReadingHighlightDoc> get readingHighlightDocs =>
@@ -18,11 +18,7 @@ const ReadingHighlightDocSchema = CollectionSchema(
   name: r'ReadingHighlightDoc',
   id: -8290763065724614623,
   properties: {
-    r'blockId': PropertySchema(
-      id: 0,
-      name: r'blockId',
-      type: IsarType.string,
-    ),
+    r'blockId': PropertySchema(id: 0, name: r'blockId', type: IsarType.string),
     r'colorKey': PropertySchema(
       id: 1,
       name: r'colorKey',
@@ -52,8 +48,9 @@ const ReadingHighlightDocSchema = CollectionSchema(
       id: 6,
       name: r'startOffset',
       type: IsarType.long,
-    )
+    ),
   },
+
   estimateSize: _readingHighlightDocEstimateSize,
   serialize: _readingHighlightDocSerialize,
   deserialize: _readingHighlightDocDeserialize,
@@ -70,7 +67,7 @@ const ReadingHighlightDocSchema = CollectionSchema(
           name: r'highlightId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
     ),
     r'documentId': IndexSchema(
@@ -83,16 +80,17 @@ const ReadingHighlightDocSchema = CollectionSchema(
           name: r'documentId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _readingHighlightDocGetId,
   getLinks: _readingHighlightDocGetLinks,
   attach: _readingHighlightDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _readingHighlightDocEstimateSize(
@@ -172,12 +170,16 @@ Id _readingHighlightDocGetId(ReadingHighlightDoc object) {
 }
 
 List<IsarLinkBase<dynamic>> _readingHighlightDocGetLinks(
-    ReadingHighlightDoc object) {
+  ReadingHighlightDoc object,
+) {
   return [];
 }
 
 void _readingHighlightDocAttach(
-    IsarCollection<dynamic> col, Id id, ReadingHighlightDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ReadingHighlightDoc object,
+) {
   object.id = id;
 }
 
@@ -199,13 +201,15 @@ extension ReadingHighlightDocByIndex on IsarCollection<ReadingHighlightDoc> {
   }
 
   Future<List<ReadingHighlightDoc?>> getAllByHighlightId(
-      List<String> highlightIdValues) {
+    List<String> highlightIdValues,
+  ) {
     final values = highlightIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'highlightId', values);
   }
 
   List<ReadingHighlightDoc?> getAllByHighlightIdSync(
-      List<String> highlightIdValues) {
+    List<String> highlightIdValues,
+  ) {
     final values = highlightIdValues.map((e) => [e]).toList();
     return getAllByIndexSync(r'highlightId', values);
   }
@@ -232,8 +236,10 @@ extension ReadingHighlightDocByIndex on IsarCollection<ReadingHighlightDoc> {
     return putAllByIndex(r'highlightId', objects);
   }
 
-  List<Id> putAllByHighlightIdSync(List<ReadingHighlightDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByHighlightIdSync(
+    List<ReadingHighlightDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'highlightId', objects, saveLinks: saveLinks);
   }
 }
@@ -250,17 +256,14 @@ extension ReadingHighlightDocQueryWhereSort
 extension ReadingHighlightDocQueryWhere
     on QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QWhereClause> {
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      idEqualTo(Id id) {
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -283,7 +286,7 @@ extension ReadingHighlightDocQueryWhere
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -292,7 +295,7 @@ extension ReadingHighlightDocQueryWhere
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      idLessThan(Id id, {bool include = false}) {
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -301,163 +304,190 @@ extension ReadingHighlightDocQueryWhere
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      idBetween(
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      highlightIdEqualTo(String highlightId) {
+  highlightIdEqualTo(String highlightId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'highlightId',
-        value: [highlightId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'highlightId',
+          value: [highlightId],
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      highlightIdNotEqualTo(String highlightId) {
+  highlightIdNotEqualTo(String highlightId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'highlightId',
-              lower: [],
-              upper: [highlightId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'highlightId',
-              lower: [highlightId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'highlightId',
+                lower: [],
+                upper: [highlightId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'highlightId',
+                lower: [highlightId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'highlightId',
-              lower: [highlightId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'highlightId',
-              lower: [],
-              upper: [highlightId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'highlightId',
+                lower: [highlightId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'highlightId',
+                lower: [],
+                upper: [highlightId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      documentIdEqualTo(String documentId) {
+  documentIdEqualTo(String documentId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'documentId',
-        value: [documentId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'documentId', value: [documentId]),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterWhereClause>
-      documentIdNotEqualTo(String documentId) {
+  documentIdNotEqualTo(String documentId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [],
-              upper: [documentId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [documentId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [],
+                upper: [documentId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [documentId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [documentId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [],
-              upper: [documentId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [documentId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [],
+                upper: [documentId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 }
 
-extension ReadingHighlightDocQueryFilter on QueryBuilder<ReadingHighlightDoc,
-    ReadingHighlightDoc, QFilterCondition> {
+extension ReadingHighlightDocQueryFilter
+    on
+        QueryBuilder<
+          ReadingHighlightDoc,
+          ReadingHighlightDoc,
+          QFilterCondition
+        > {
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdLessThan(
+  blockIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdBetween(
+  blockIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
+  blockIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -465,135 +495,140 @@ extension ReadingHighlightDocQueryFilter on QueryBuilder<ReadingHighlightDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'blockId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'blockId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdContains(String value, {bool caseSensitive = true}) {
+  blockIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdMatches(String pattern, {bool caseSensitive = true}) {
+  blockIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'blockId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'blockId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdIsEmpty() {
+  blockIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'blockId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'blockId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      blockIdIsNotEmpty() {
+  blockIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'blockId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'blockId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  colorKeyEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyLessThan(
+  colorKeyGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyBetween(
+  colorKeyLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
+  colorKeyBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -601,191 +636,195 @@ extension ReadingHighlightDocQueryFilter on QueryBuilder<ReadingHighlightDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'colorKey',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'colorKey',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  colorKeyStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  colorKeyEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyContains(String value, {bool caseSensitive = true}) {
+  colorKeyContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'colorKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'colorKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyMatches(String pattern, {bool caseSensitive = true}) {
+  colorKeyMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'colorKey',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'colorKey',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyIsEmpty() {
+  colorKeyIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'colorKey',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'colorKey', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      colorKeyIsNotEmpty() {
+  colorKeyIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'colorKey',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'colorKey', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdLessThan(
+  documentIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdBetween(
+  documentIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
+  documentIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -793,191 +832,195 @@ extension ReadingHighlightDocQueryFilter on QueryBuilder<ReadingHighlightDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'documentId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'documentId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdContains(String value, {bool caseSensitive = true}) {
+  documentIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdMatches(String pattern, {bool caseSensitive = true}) {
+  documentIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'documentId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'documentId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdIsEmpty() {
+  documentIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'documentId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'documentId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      documentIdIsNotEmpty() {
+  documentIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'documentId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'documentId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      endOffsetEqualTo(int value) {
+  endOffsetEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'endOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'endOffset', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      endOffsetGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  endOffsetGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'endOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'endOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      endOffsetLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  endOffsetLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'endOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'endOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      endOffsetBetween(
+  endOffsetBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'endOffset',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'endOffset',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  highlightIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdLessThan(
+  highlightIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdBetween(
+  highlightIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
+  highlightIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -985,301 +1028,311 @@ extension ReadingHighlightDocQueryFilter on QueryBuilder<ReadingHighlightDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'highlightId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'highlightId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  highlightIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  highlightIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdContains(String value, {bool caseSensitive = true}) {
+  highlightIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'highlightId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'highlightId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdMatches(String pattern, {bool caseSensitive = true}) {
+  highlightIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'highlightId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'highlightId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdIsEmpty() {
+  highlightIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'highlightId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'highlightId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      highlightIdIsNotEmpty() {
+  highlightIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'highlightId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'highlightId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      startOffsetEqualTo(int value) {
+  startOffsetEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'startOffset', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      startOffsetGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  startOffsetGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'startOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      startOffsetLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  startOffsetLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'startOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterFilterCondition>
-      startOffsetBetween(
+  startOffsetBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'startOffset',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'startOffset',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
 
-extension ReadingHighlightDocQueryObject on QueryBuilder<ReadingHighlightDoc,
-    ReadingHighlightDoc, QFilterCondition> {}
+extension ReadingHighlightDocQueryObject
+    on
+        QueryBuilder<
+          ReadingHighlightDoc,
+          ReadingHighlightDoc,
+          QFilterCondition
+        > {}
 
-extension ReadingHighlightDocQueryLinks on QueryBuilder<ReadingHighlightDoc,
-    ReadingHighlightDoc, QFilterCondition> {}
+extension ReadingHighlightDocQueryLinks
+    on
+        QueryBuilder<
+          ReadingHighlightDoc,
+          ReadingHighlightDoc,
+          QFilterCondition
+        > {}
 
 extension ReadingHighlightDocQuerySortBy
     on QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QSortBy> {
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByBlockId() {
+  sortByBlockId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByBlockIdDesc() {
+  sortByBlockIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByColorKey() {
+  sortByColorKey() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'colorKey', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByColorKeyDesc() {
+  sortByColorKeyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'colorKey', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByCreatedAt() {
+  sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByDocumentId() {
+  sortByDocumentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByDocumentIdDesc() {
+  sortByDocumentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByEndOffset() {
+  sortByEndOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByEndOffsetDesc() {
+  sortByEndOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endOffset', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByHighlightId() {
+  sortByHighlightId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'highlightId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByHighlightIdDesc() {
+  sortByHighlightIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'highlightId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByStartOffset() {
+  sortByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      sortByStartOffsetDesc() {
+  sortByStartOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.desc);
     });
@@ -1289,112 +1342,112 @@ extension ReadingHighlightDocQuerySortBy
 extension ReadingHighlightDocQuerySortThenBy
     on QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QSortThenBy> {
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByBlockId() {
+  thenByBlockId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByBlockIdDesc() {
+  thenByBlockIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByColorKey() {
+  thenByColorKey() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'colorKey', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByColorKeyDesc() {
+  thenByColorKeyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'colorKey', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByCreatedAt() {
+  thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByDocumentId() {
+  thenByDocumentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByDocumentIdDesc() {
+  thenByDocumentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByEndOffset() {
+  thenByEndOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByEndOffsetDesc() {
+  thenByEndOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'endOffset', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByHighlightId() {
+  thenByHighlightId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'highlightId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByHighlightIdDesc() {
+  thenByHighlightIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'highlightId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenById() {
+  thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByStartOffset() {
+  thenByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QAfterSortBy>
-      thenByStartOffsetDesc() {
+  thenByStartOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.desc);
     });
@@ -1404,49 +1457,49 @@ extension ReadingHighlightDocQuerySortThenBy
 extension ReadingHighlightDocQueryWhereDistinct
     on QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct> {
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByBlockId({bool caseSensitive = true}) {
+  distinctByBlockId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'blockId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByColorKey({bool caseSensitive = true}) {
+  distinctByColorKey({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'colorKey', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByDocumentId({bool caseSensitive = true}) {
+  distinctByDocumentId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'documentId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByEndOffset() {
+  distinctByEndOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'endOffset');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByHighlightId({bool caseSensitive = true}) {
+  distinctByHighlightId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'highlightId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, ReadingHighlightDoc, QDistinct>
-      distinctByStartOffset() {
+  distinctByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'startOffset');
     });
@@ -1462,28 +1515,28 @@ extension ReadingHighlightDocQueryProperty
   }
 
   QueryBuilder<ReadingHighlightDoc, String, QQueryOperations>
-      blockIdProperty() {
+  blockIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'blockId');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, String, QQueryOperations>
-      colorKeyProperty() {
+  colorKeyProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'colorKey');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, DateTime, QQueryOperations>
-      createdAtProperty() {
+  createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, String, QQueryOperations>
-      documentIdProperty() {
+  documentIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'documentId');
     });
@@ -1496,14 +1549,14 @@ extension ReadingHighlightDocQueryProperty
   }
 
   QueryBuilder<ReadingHighlightDoc, String, QQueryOperations>
-      highlightIdProperty() {
+  highlightIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'highlightId');
     });
   }
 
   QueryBuilder<ReadingHighlightDoc, int, QQueryOperations>
-      startOffsetProperty() {
+  startOffsetProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'startOffset');
     });

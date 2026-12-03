@@ -1,4 +1,4 @@
-﻿import 'package:isar/isar.dart';
+﻿import 'package:isar_community/isar.dart';
 import '../../../../core/storage/isar/isar_store.dart';
 import '../../../../core/storage/isar/media_asset_doc.dart';
 import '../../domain/entities/media_asset.dart';

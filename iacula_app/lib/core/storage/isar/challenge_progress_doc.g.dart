@@ -7,7 +7,7 @@ part of 'challenge_progress_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetChallengeProgressDocCollection on Isar {
   IsarCollection<ChallengeProgressDoc> get challengeProgressDocs =>
@@ -42,8 +42,9 @@ const ChallengeProgressDocSchema = CollectionSchema(
       id: 4,
       name: r'startDate',
       type: IsarType.dateTime,
-    )
+    ),
   },
+
   estimateSize: _challengeProgressDocEstimateSize,
   serialize: _challengeProgressDocSerialize,
   deserialize: _challengeProgressDocDeserialize,
@@ -60,16 +61,17 @@ const ChallengeProgressDocSchema = CollectionSchema(
           name: r'challengeId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _challengeProgressDocGetId,
   getLinks: _challengeProgressDocGetLinks,
   attach: _challengeProgressDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _challengeProgressDocEstimateSize(
@@ -139,12 +141,16 @@ Id _challengeProgressDocGetId(ChallengeProgressDoc object) {
 }
 
 List<IsarLinkBase<dynamic>> _challengeProgressDocGetLinks(
-    ChallengeProgressDoc object) {
+  ChallengeProgressDoc object,
+) {
   return [];
 }
 
 void _challengeProgressDocAttach(
-    IsarCollection<dynamic> col, Id id, ChallengeProgressDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ChallengeProgressDoc object,
+) {
   object.id = id;
 }
 
@@ -166,13 +172,15 @@ extension ChallengeProgressDocByIndex on IsarCollection<ChallengeProgressDoc> {
   }
 
   Future<List<ChallengeProgressDoc?>> getAllByChallengeId(
-      List<String> challengeIdValues) {
+    List<String> challengeIdValues,
+  ) {
     final values = challengeIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'challengeId', values);
   }
 
   List<ChallengeProgressDoc?> getAllByChallengeIdSync(
-      List<String> challengeIdValues) {
+    List<String> challengeIdValues,
+  ) {
     final values = challengeIdValues.map((e) => [e]).toList();
     return getAllByIndexSync(r'challengeId', values);
   }
@@ -191,8 +199,10 @@ extension ChallengeProgressDocByIndex on IsarCollection<ChallengeProgressDoc> {
     return putByIndex(r'challengeId', object);
   }
 
-  Id putByChallengeIdSync(ChallengeProgressDoc object,
-      {bool saveLinks = true}) {
+  Id putByChallengeIdSync(
+    ChallengeProgressDoc object, {
+    bool saveLinks = true,
+  }) {
     return putByIndexSync(r'challengeId', object, saveLinks: saveLinks);
   }
 
@@ -200,8 +210,10 @@ extension ChallengeProgressDocByIndex on IsarCollection<ChallengeProgressDoc> {
     return putAllByIndex(r'challengeId', objects);
   }
 
-  List<Id> putAllByChallengeIdSync(List<ChallengeProgressDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByChallengeIdSync(
+    List<ChallengeProgressDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'challengeId', objects, saveLinks: saveLinks);
   }
 }
@@ -209,7 +221,7 @@ extension ChallengeProgressDocByIndex on IsarCollection<ChallengeProgressDoc> {
 extension ChallengeProgressDocQueryWhereSort
     on QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QWhere> {
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhere>
-      anyId() {
+  anyId() {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(const IdWhereClause.any());
     });
@@ -219,17 +231,14 @@ extension ChallengeProgressDocQueryWhereSort
 extension ChallengeProgressDocQueryWhere
     on QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QWhereClause> {
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      idEqualTo(Id id) {
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -252,7 +261,7 @@ extension ChallengeProgressDocQueryWhere
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -261,7 +270,7 @@ extension ChallengeProgressDocQueryWhere
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      idLessThan(Id id, {bool include = false}) {
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -270,118 +279,154 @@ extension ChallengeProgressDocQueryWhere
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      idBetween(
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      challengeIdEqualTo(String challengeId) {
+  challengeIdEqualTo(String challengeId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'challengeId',
-        value: [challengeId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'challengeId',
+          value: [challengeId],
+        ),
+      );
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterWhereClause>
-      challengeIdNotEqualTo(String challengeId) {
+  challengeIdNotEqualTo(String challengeId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'challengeId',
-              lower: [],
-              upper: [challengeId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'challengeId',
-              lower: [challengeId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'challengeId',
+                lower: [],
+                upper: [challengeId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'challengeId',
+                lower: [challengeId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'challengeId',
-              lower: [challengeId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'challengeId',
-              lower: [],
-              upper: [challengeId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'challengeId',
+                lower: [challengeId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'challengeId',
+                lower: [],
+                upper: [challengeId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 }
 
-extension ChallengeProgressDocQueryFilter on QueryBuilder<ChallengeProgressDoc,
-    ChallengeProgressDoc, QFilterCondition> {
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+extension ChallengeProgressDocQueryFilter
+    on
+        QueryBuilder<
+          ChallengeProgressDoc,
+          ChallengeProgressDoc,
+          QFilterCondition
+        > {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdLessThan(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdBetween(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -389,211 +434,277 @@ extension ChallengeProgressDocQueryFilter on QueryBuilder<ChallengeProgressDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'challengeId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'challengeId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-          QAfterFilterCondition>
-      challengeIdContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'challengeId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'challengeId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-          QAfterFilterCondition>
-      challengeIdMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'challengeId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'challengeId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdIsEmpty() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'challengeId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'challengeId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> challengeIdIsNotEmpty() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  challengeIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'challengeId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'challengeId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtIsNull() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'completedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'completedAt'),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtIsNotNull() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'completedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'completedAt'),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtEqualTo(DateTime? value) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'completedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'completedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'completedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'completedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'completedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'completedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedAtBetween(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedAtBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'completedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'completedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonLessThan(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonBetween(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -601,285 +712,352 @@ extension ChallengeProgressDocQueryFilter on QueryBuilder<ChallengeProgressDoc,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'completedDaysJson',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'completedDaysJson',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-          QAfterFilterCondition>
-      completedDaysJsonContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'completedDaysJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'completedDaysJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-          QAfterFilterCondition>
-      completedDaysJsonMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'completedDaysJson',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'completedDaysJson',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonIsEmpty() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'completedDaysJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'completedDaysJson', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> completedDaysJsonIsNotEmpty() {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  completedDaysJsonIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'completedDaysJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'completedDaysJson', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> idEqualTo(Id value) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> idBetween(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> isCompletedEqualTo(bool value) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  isCompletedEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isCompleted',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isCompleted', value: value),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> startDateEqualTo(DateTime value) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  startDateEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'startDate',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'startDate', value: value),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> startDateGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  startDateGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'startDate',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'startDate',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> startDateLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  startDateLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'startDate',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'startDate',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc,
-      QAfterFilterCondition> startDateBetween(
+  QueryBuilder<
+    ChallengeProgressDoc,
+    ChallengeProgressDoc,
+    QAfterFilterCondition
+  >
+  startDateBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'startDate',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'startDate',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
 
-extension ChallengeProgressDocQueryObject on QueryBuilder<ChallengeProgressDoc,
-    ChallengeProgressDoc, QFilterCondition> {}
+extension ChallengeProgressDocQueryObject
+    on
+        QueryBuilder<
+          ChallengeProgressDoc,
+          ChallengeProgressDoc,
+          QFilterCondition
+        > {}
 
-extension ChallengeProgressDocQueryLinks on QueryBuilder<ChallengeProgressDoc,
-    ChallengeProgressDoc, QFilterCondition> {}
+extension ChallengeProgressDocQueryLinks
+    on
+        QueryBuilder<
+          ChallengeProgressDoc,
+          ChallengeProgressDoc,
+          QFilterCondition
+        > {}
 
 extension ChallengeProgressDocQuerySortBy
     on QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QSortBy> {
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByChallengeId() {
+  sortByChallengeId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'challengeId', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByChallengeIdDesc() {
+  sortByChallengeIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'challengeId', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByCompletedAt() {
+  sortByCompletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByCompletedAtDesc() {
+  sortByCompletedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedAt', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByCompletedDaysJson() {
+  sortByCompletedDaysJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedDaysJson', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByCompletedDaysJsonDesc() {
+  sortByCompletedDaysJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedDaysJson', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByIsCompleted() {
+  sortByIsCompleted() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isCompleted', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByIsCompletedDesc() {
+  sortByIsCompletedDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isCompleted', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByStartDate() {
+  sortByStartDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      sortByStartDateDesc() {
+  sortByStartDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.desc);
     });
@@ -889,84 +1067,84 @@ extension ChallengeProgressDocQuerySortBy
 extension ChallengeProgressDocQuerySortThenBy
     on QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QSortThenBy> {
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByChallengeId() {
+  thenByChallengeId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'challengeId', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByChallengeIdDesc() {
+  thenByChallengeIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'challengeId', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByCompletedAt() {
+  thenByCompletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByCompletedAtDesc() {
+  thenByCompletedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedAt', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByCompletedDaysJson() {
+  thenByCompletedDaysJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedDaysJson', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByCompletedDaysJsonDesc() {
+  thenByCompletedDaysJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'completedDaysJson', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenById() {
+  thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByIsCompleted() {
+  thenByIsCompleted() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isCompleted', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByIsCompletedDesc() {
+  thenByIsCompletedDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isCompleted', Sort.desc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByStartDate() {
+  thenByStartDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.asc);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QAfterSortBy>
-      thenByStartDateDesc() {
+  thenByStartDateDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startDate', Sort.desc);
     });
@@ -976,44 +1154,51 @@ extension ChallengeProgressDocQuerySortThenBy
 extension ChallengeProgressDocQueryWhereDistinct
     on QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct> {
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct>
-      distinctByChallengeId({bool caseSensitive = true}) {
+  distinctByChallengeId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'challengeId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct>
-      distinctByCompletedAt() {
+  distinctByCompletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'completedAt');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct>
-      distinctByCompletedDaysJson({bool caseSensitive = true}) {
+  distinctByCompletedDaysJson({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'completedDaysJson',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'completedDaysJson',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct>
-      distinctByIsCompleted() {
+  distinctByIsCompleted() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isCompleted');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, ChallengeProgressDoc, QDistinct>
-      distinctByStartDate() {
+  distinctByStartDate() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'startDate');
     });
   }
 }
 
-extension ChallengeProgressDocQueryProperty on QueryBuilder<
-    ChallengeProgressDoc, ChallengeProgressDoc, QQueryProperty> {
+extension ChallengeProgressDocQueryProperty
+    on
+        QueryBuilder<
+          ChallengeProgressDoc,
+          ChallengeProgressDoc,
+          QQueryProperty
+        > {
   QueryBuilder<ChallengeProgressDoc, int, QQueryOperations> idProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'id');
@@ -1021,35 +1206,35 @@ extension ChallengeProgressDocQueryProperty on QueryBuilder<
   }
 
   QueryBuilder<ChallengeProgressDoc, String, QQueryOperations>
-      challengeIdProperty() {
+  challengeIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'challengeId');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, DateTime?, QQueryOperations>
-      completedAtProperty() {
+  completedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'completedAt');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, String, QQueryOperations>
-      completedDaysJsonProperty() {
+  completedDaysJsonProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'completedDaysJson');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, bool, QQueryOperations>
-      isCompletedProperty() {
+  isCompletedProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isCompleted');
     });
   }
 
   QueryBuilder<ChallengeProgressDoc, DateTime, QQueryOperations>
-      startDateProperty() {
+  startDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'startDate');
     });

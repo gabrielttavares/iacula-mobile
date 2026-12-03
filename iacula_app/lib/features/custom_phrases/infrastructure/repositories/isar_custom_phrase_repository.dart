@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../../../../core/storage/isar/custom_phrase_doc.dart';
 import '../../../../features/spiritual_data/infrastructure/storage/spiritual_data_isar_store.dart';

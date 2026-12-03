@@ -7,7 +7,7 @@ part of 'reading_bookmark_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetReadingBookmarkDocCollection on Isar {
   IsarCollection<ReadingBookmarkDoc> get readingBookmarkDocs =>
@@ -18,21 +18,13 @@ const ReadingBookmarkDocSchema = CollectionSchema(
   name: r'ReadingBookmarkDoc',
   id: 106155150589677375,
   properties: {
-    r'blockId': PropertySchema(
-      id: 0,
-      name: r'blockId',
-      type: IsarType.string,
-    ),
+    r'blockId': PropertySchema(id: 0, name: r'blockId', type: IsarType.string),
     r'documentId': PropertySchema(
       id: 1,
       name: r'documentId',
       type: IsarType.string,
     ),
-    r'label': PropertySchema(
-      id: 2,
-      name: r'label',
-      type: IsarType.string,
-    ),
+    r'label': PropertySchema(id: 2, name: r'label', type: IsarType.string),
     r'startOffset': PropertySchema(
       id: 3,
       name: r'startOffset',
@@ -42,8 +34,9 @@ const ReadingBookmarkDocSchema = CollectionSchema(
       id: 4,
       name: r'updatedAt',
       type: IsarType.dateTime,
-    )
+    ),
   },
+
   estimateSize: _readingBookmarkDocEstimateSize,
   serialize: _readingBookmarkDocSerialize,
   deserialize: _readingBookmarkDocDeserialize,
@@ -60,16 +53,17 @@ const ReadingBookmarkDocSchema = CollectionSchema(
           name: r'documentId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _readingBookmarkDocGetId,
   getLinks: _readingBookmarkDocGetLinks,
   attach: _readingBookmarkDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _readingBookmarkDocEstimateSize(
@@ -145,12 +139,16 @@ Id _readingBookmarkDocGetId(ReadingBookmarkDoc object) {
 }
 
 List<IsarLinkBase<dynamic>> _readingBookmarkDocGetLinks(
-    ReadingBookmarkDoc object) {
+  ReadingBookmarkDoc object,
+) {
   return [];
 }
 
 void _readingBookmarkDocAttach(
-    IsarCollection<dynamic> col, Id id, ReadingBookmarkDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ReadingBookmarkDoc object,
+) {
   object.id = id;
 }
 
@@ -172,13 +170,15 @@ extension ReadingBookmarkDocByIndex on IsarCollection<ReadingBookmarkDoc> {
   }
 
   Future<List<ReadingBookmarkDoc?>> getAllByDocumentId(
-      List<String> documentIdValues) {
+    List<String> documentIdValues,
+  ) {
     final values = documentIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'documentId', values);
   }
 
   List<ReadingBookmarkDoc?> getAllByDocumentIdSync(
-      List<String> documentIdValues) {
+    List<String> documentIdValues,
+  ) {
     final values = documentIdValues.map((e) => [e]).toList();
     return getAllByIndexSync(r'documentId', values);
   }
@@ -205,8 +205,10 @@ extension ReadingBookmarkDocByIndex on IsarCollection<ReadingBookmarkDoc> {
     return putAllByIndex(r'documentId', objects);
   }
 
-  List<Id> putAllByDocumentIdSync(List<ReadingBookmarkDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByDocumentIdSync(
+    List<ReadingBookmarkDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'documentId', objects, saveLinks: saveLinks);
   }
 }
@@ -223,17 +225,14 @@ extension ReadingBookmarkDocQueryWhereSort
 extension ReadingBookmarkDocQueryWhere
     on QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QWhereClause> {
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      idEqualTo(Id id) {
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -256,7 +255,7 @@ extension ReadingBookmarkDocQueryWhere
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -265,7 +264,7 @@ extension ReadingBookmarkDocQueryWhere
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      idLessThan(Id id, {bool include = false}) {
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -274,63 +273,72 @@ extension ReadingBookmarkDocQueryWhere
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      idBetween(
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      documentIdEqualTo(String documentId) {
+  documentIdEqualTo(String documentId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'documentId',
-        value: [documentId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'documentId', value: [documentId]),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterWhereClause>
-      documentIdNotEqualTo(String documentId) {
+  documentIdNotEqualTo(String documentId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [],
-              upper: [documentId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [documentId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [],
+                upper: [documentId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [documentId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [documentId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'documentId',
-              lower: [],
-              upper: [documentId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [documentId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'documentId',
+                lower: [],
+                upper: [documentId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -339,53 +347,56 @@ extension ReadingBookmarkDocQueryWhere
 extension ReadingBookmarkDocQueryFilter
     on QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QFilterCondition> {
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdLessThan(
+  blockIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdBetween(
+  blockIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
+  blockIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -393,135 +404,140 @@ extension ReadingBookmarkDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'blockId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'blockId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  blockIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdContains(String value, {bool caseSensitive = true}) {
+  blockIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'blockId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'blockId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdMatches(String pattern, {bool caseSensitive = true}) {
+  blockIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'blockId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'blockId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdIsEmpty() {
+  blockIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'blockId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'blockId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      blockIdIsNotEmpty() {
+  blockIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'blockId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'blockId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdLessThan(
+  documentIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdBetween(
+  documentIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
+  documentIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -529,209 +545,213 @@ extension ReadingBookmarkDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'documentId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'documentId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  documentIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdContains(String value, {bool caseSensitive = true}) {
+  documentIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'documentId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'documentId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdMatches(String pattern, {bool caseSensitive = true}) {
+  documentIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'documentId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'documentId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdIsEmpty() {
+  documentIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'documentId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'documentId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      documentIdIsNotEmpty() {
+  documentIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'documentId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'documentId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelIsNull() {
+  labelIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'label',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'label'),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelIsNotNull() {
+  labelIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'label',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'label'),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  labelEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelGreaterThan(
-    String? value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelLessThan(
+  labelGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelBetween(
+  labelLessThan(
+    String? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
+  labelBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -739,214 +759,214 @@ extension ReadingBookmarkDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'label',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'label',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  labelStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  labelEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelContains(String value, {bool caseSensitive = true}) {
+  labelContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'label',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'label',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelMatches(String pattern, {bool caseSensitive = true}) {
+  labelMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'label',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'label',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelIsEmpty() {
+  labelIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'label',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'label', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      labelIsNotEmpty() {
+  labelIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'label',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'label', value: ''),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetIsNull() {
+  startOffsetIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'startOffset',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'startOffset'),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetIsNotNull() {
+  startOffsetIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'startOffset',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'startOffset'),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetEqualTo(int? value) {
+  startOffsetEqualTo(int? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'startOffset', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetGreaterThan(
-    int? value, {
-    bool include = false,
-  }) {
+  startOffsetGreaterThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'startOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetLessThan(
-    int? value, {
-    bool include = false,
-  }) {
+  startOffsetLessThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'startOffset',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'startOffset',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      startOffsetBetween(
+  startOffsetBetween(
     int? lower,
     int? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'startOffset',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'startOffset',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      updatedAtEqualTo(DateTime value) {
+  updatedAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'updatedAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      updatedAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  updatedAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      updatedAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  updatedAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterFilterCondition>
-      updatedAtBetween(
+  updatedAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'updatedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'updatedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -960,70 +980,70 @@ extension ReadingBookmarkDocQueryLinks
 extension ReadingBookmarkDocQuerySortBy
     on QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QSortBy> {
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByBlockId() {
+  sortByBlockId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByBlockIdDesc() {
+  sortByBlockIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByDocumentId() {
+  sortByDocumentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByDocumentIdDesc() {
+  sortByDocumentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByLabel() {
+  sortByLabel() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'label', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByLabelDesc() {
+  sortByLabelDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'label', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByStartOffset() {
+  sortByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByStartOffsetDesc() {
+  sortByStartOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByUpdatedAt() {
+  sortByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      sortByUpdatedAtDesc() {
+  sortByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
@@ -1033,84 +1053,84 @@ extension ReadingBookmarkDocQuerySortBy
 extension ReadingBookmarkDocQuerySortThenBy
     on QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QSortThenBy> {
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByBlockId() {
+  thenByBlockId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByBlockIdDesc() {
+  thenByBlockIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'blockId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByDocumentId() {
+  thenByDocumentId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByDocumentIdDesc() {
+  thenByDocumentIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'documentId', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenById() {
+  thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByLabel() {
+  thenByLabel() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'label', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByLabelDesc() {
+  thenByLabelDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'label', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByStartOffset() {
+  thenByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByStartOffsetDesc() {
+  thenByStartOffsetDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'startOffset', Sort.desc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByUpdatedAt() {
+  thenByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QAfterSortBy>
-      thenByUpdatedAtDesc() {
+  thenByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
@@ -1120,35 +1140,35 @@ extension ReadingBookmarkDocQuerySortThenBy
 extension ReadingBookmarkDocQueryWhereDistinct
     on QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct> {
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct>
-      distinctByBlockId({bool caseSensitive = true}) {
+  distinctByBlockId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'blockId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct>
-      distinctByDocumentId({bool caseSensitive = true}) {
+  distinctByDocumentId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'documentId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct>
-      distinctByLabel({bool caseSensitive = true}) {
+  distinctByLabel({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'label', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct>
-      distinctByStartOffset() {
+  distinctByStartOffset() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'startOffset');
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, ReadingBookmarkDoc, QDistinct>
-      distinctByUpdatedAt() {
+  distinctByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'updatedAt');
     });
@@ -1170,7 +1190,7 @@ extension ReadingBookmarkDocQueryProperty
   }
 
   QueryBuilder<ReadingBookmarkDoc, String, QQueryOperations>
-      documentIdProperty() {
+  documentIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'documentId');
     });
@@ -1183,14 +1203,14 @@ extension ReadingBookmarkDocQueryProperty
   }
 
   QueryBuilder<ReadingBookmarkDoc, int?, QQueryOperations>
-      startOffsetProperty() {
+  startOffsetProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'startOffset');
     });
   }
 
   QueryBuilder<ReadingBookmarkDoc, DateTime, QQueryOperations>
-      updatedAtProperty() {
+  updatedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'updatedAt');
     });

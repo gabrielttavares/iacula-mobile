@@ -12,7 +12,7 @@ import flutter_local_notifications
 import flutter_secure_storage_macos
 import flutter_timezone
 import in_app_purchase_storekit
-import isar_flutter_libs
+import isar_community_flutter_libs
 import package_info_plus
 import sentry_flutter
 import share_plus

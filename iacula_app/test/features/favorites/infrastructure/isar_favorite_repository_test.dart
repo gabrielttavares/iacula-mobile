@@ -1,12 +1,12 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iacula_app/core/storage/isar/favorite_item_doc.dart';
 import 'package:iacula_app/features/favorites/domain/entities/favorite_item.dart';
 import 'package:iacula_app/features/favorites/infrastructure/repositories/isar_favorite_repository.dart';
-import 'package:isar/isar.dart';
-import 'package:path/path.dart' as p;
+import 'package:isar_community/isar.dart';
+
+import '../../../support/isar_test_core.dart';
 
 void main() {
   group('IsarFavoriteRepository', () {
@@ -17,14 +17,7 @@ void main() {
     setUp(() async {
       if (!Platform.isMacOS) return;
 
-      await Isar.initializeIsarCore(
-        libraries: {
-          Abi.current(): p.join(
-            Directory.current.path,
-            'third_party/isar_flutter_libs/macos/libisar.dylib',
-          ),
-        },
-      );
+      await initializeIsarCoreForTests();
 
       tempDir = await Directory.systemTemp.createTemp('iacula-fav-test');
       isar = await Isar.open(
@@ -80,26 +73,30 @@ void main() {
 
     test('isFavorite returns true for saved quote text', () async {
       if (!Platform.isMacOS) return;
-      await repo.save(FavoriteItem(
-        id: '1',
-        quoteText: 'Saved',
-        theme: 'T',
-        season: 'ordinary',
-        savedAt: DateTime.utc(2026, 2, 25),
-      ));
+      await repo.save(
+        FavoriteItem(
+          id: '1',
+          quoteText: 'Saved',
+          theme: 'T',
+          season: 'ordinary',
+          savedAt: DateTime.utc(2026, 2, 25),
+        ),
+      );
       expect(await repo.isFavorite('Saved'), true);
       expect(await repo.isFavorite('Not saved'), false);
     });
 
     test('isFavorite returns false after item is removed', () async {
       if (!Platform.isMacOS) return;
-      await repo.save(FavoriteItem(
-        id: '1',
-        quoteText: 'Saved',
-        theme: 'T',
-        season: 'ordinary',
-        savedAt: DateTime.utc(2026, 2, 25),
-      ));
+      await repo.save(
+        FavoriteItem(
+          id: '1',
+          quoteText: 'Saved',
+          theme: 'T',
+          season: 'ordinary',
+          savedAt: DateTime.utc(2026, 2, 25),
+        ),
+      );
       await repo.remove('1');
       expect(await repo.isFavorite('Saved'), false);
     });
@@ -113,13 +110,15 @@ void main() {
 
       await Future<void>.delayed(Duration.zero);
 
-      await repo.save(FavoriteItem(
-        id: '1',
-        quoteText: 'Test',
-        theme: 'T',
-        season: 'ordinary',
-        savedAt: DateTime.utc(2026, 2, 25),
-      ));
+      await repo.save(
+        FavoriteItem(
+          id: '1',
+          quoteText: 'Test',
+          theme: 'T',
+          season: 'ordinary',
+          savedAt: DateTime.utc(2026, 2, 25),
+        ),
+      );
 
       await Future<void>.delayed(Duration.zero);
 
@@ -129,20 +128,24 @@ void main() {
 
     test('save with same favoriteId replaces existing doc', () async {
       if (!Platform.isMacOS) return;
-      await repo.save(FavoriteItem(
-        id: '1',
-        quoteText: 'Original',
-        theme: 'T',
-        season: 'ordinary',
-        savedAt: DateTime.utc(2026, 2, 25),
-      ));
-      await repo.save(FavoriteItem(
-        id: '1',
-        quoteText: 'Updated',
-        theme: 'T',
-        season: 'ordinary',
-        savedAt: DateTime.utc(2026, 2, 25),
-      ));
+      await repo.save(
+        FavoriteItem(
+          id: '1',
+          quoteText: 'Original',
+          theme: 'T',
+          season: 'ordinary',
+          savedAt: DateTime.utc(2026, 2, 25),
+        ),
+      );
+      await repo.save(
+        FavoriteItem(
+          id: '1',
+          quoteText: 'Updated',
+          theme: 'T',
+          season: 'ordinary',
+          savedAt: DateTime.utc(2026, 2, 25),
+        ),
+      );
       final all = await repo.listAll();
       expect(all, hasLength(1));
       expect(all.first.quoteText, 'Updated');

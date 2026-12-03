@@ -7,7 +7,7 @@ part of 'custom_phrase_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetCustomPhraseDocCollection on Isar {
   IsarCollection<CustomPhraseDoc> get customPhraseDocs => this.collection();
@@ -32,11 +32,7 @@ const CustomPhraseDocSchema = CollectionSchema(
       name: r'displayOnHero',
       type: IsarType.bool,
     ),
-    r'isActive': PropertySchema(
-      id: 3,
-      name: r'isActive',
-      type: IsarType.bool,
-    ),
+    r'isActive': PropertySchema(id: 3, name: r'isActive', type: IsarType.bool),
     r'phraseId': PropertySchema(
       id: 4,
       name: r'phraseId',
@@ -47,17 +43,14 @@ const CustomPhraseDocSchema = CollectionSchema(
       name: r'scheduleJson',
       type: IsarType.string,
     ),
-    r'text': PropertySchema(
-      id: 6,
-      name: r'text',
-      type: IsarType.string,
-    ),
+    r'text': PropertySchema(id: 6, name: r'text', type: IsarType.string),
     r'updatedAt': PropertySchema(
       id: 7,
       name: r'updatedAt',
       type: IsarType.dateTime,
-    )
+    ),
   },
+
   estimateSize: _customPhraseDocEstimateSize,
   serialize: _customPhraseDocSerialize,
   deserialize: _customPhraseDocDeserialize,
@@ -74,16 +67,17 @@ const CustomPhraseDocSchema = CollectionSchema(
           name: r'phraseId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _customPhraseDocGetId,
   getLinks: _customPhraseDocGetLinks,
   attach: _customPhraseDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _customPhraseDocEstimateSize(
@@ -170,7 +164,10 @@ List<IsarLinkBase<dynamic>> _customPhraseDocGetLinks(CustomPhraseDoc object) {
 }
 
 void _customPhraseDocAttach(
-    IsarCollection<dynamic> col, Id id, CustomPhraseDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  CustomPhraseDoc object,
+) {
   object.id = id;
 }
 
@@ -223,8 +220,10 @@ extension CustomPhraseDocByIndex on IsarCollection<CustomPhraseDoc> {
     return putAllByIndex(r'phraseId', objects);
   }
 
-  List<Id> putAllByPhraseIdSync(List<CustomPhraseDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByPhraseIdSync(
+    List<CustomPhraseDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'phraseId', objects, saveLinks: saveLinks);
   }
 }
@@ -241,17 +240,15 @@ extension CustomPhraseDocQueryWhereSort
 extension CustomPhraseDocQueryWhere
     on QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QWhereClause> {
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause> idEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -274,7 +271,7 @@ extension CustomPhraseDocQueryWhere
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -283,8 +280,9 @@ extension CustomPhraseDocQueryWhere
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause> idLessThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -299,56 +297,65 @@ extension CustomPhraseDocQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause>
-      phraseIdEqualTo(String phraseId) {
+  phraseIdEqualTo(String phraseId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'phraseId',
-        value: [phraseId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'phraseId', value: [phraseId]),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterWhereClause>
-      phraseIdNotEqualTo(String phraseId) {
+  phraseIdNotEqualTo(String phraseId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'phraseId',
-              lower: [],
-              upper: [phraseId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'phraseId',
-              lower: [phraseId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'phraseId',
+                lower: [],
+                upper: [phraseId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'phraseId',
+                lower: [phraseId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'phraseId',
-              lower: [phraseId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'phraseId',
-              lower: [],
-              upper: [phraseId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'phraseId',
+                lower: [phraseId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'phraseId',
+                lower: [],
+                upper: [phraseId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -357,195 +364,196 @@ extension CustomPhraseDocQueryWhere
 extension CustomPhraseDocQueryFilter
     on QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QFilterCondition> {
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      displayAsNotificationEqualTo(bool value) {
+  displayAsNotificationEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'displayAsNotification',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'displayAsNotification',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      displayOnHeroEqualTo(bool value) {
+  displayOnHeroEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'displayOnHero',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'displayOnHero', value: value),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      isActiveEqualTo(bool value) {
+  isActiveEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isActive',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isActive', value: value),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  phraseIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdLessThan(
+  phraseIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdBetween(
+  phraseIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
+  phraseIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -553,135 +561,140 @@ extension CustomPhraseDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'phraseId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'phraseId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  phraseIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  phraseIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdContains(String value, {bool caseSensitive = true}) {
+  phraseIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'phraseId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'phraseId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdMatches(String pattern, {bool caseSensitive = true}) {
+  phraseIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'phraseId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'phraseId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdIsEmpty() {
+  phraseIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'phraseId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'phraseId', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      phraseIdIsNotEmpty() {
+  phraseIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'phraseId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'phraseId', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  scheduleJsonEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonLessThan(
+  scheduleJsonGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonBetween(
+  scheduleJsonLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
+  scheduleJsonBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -689,135 +702,140 @@ extension CustomPhraseDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'scheduleJson',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'scheduleJson',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  scheduleJsonStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  scheduleJsonEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonContains(String value, {bool caseSensitive = true}) {
+  scheduleJsonContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonMatches(String pattern, {bool caseSensitive = true}) {
+  scheduleJsonMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'scheduleJson',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'scheduleJson',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonIsEmpty() {
+  scheduleJsonIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'scheduleJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'scheduleJson', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      scheduleJsonIsNotEmpty() {
+  scheduleJsonIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'scheduleJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'scheduleJson', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textLessThan(
+  textGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textBetween(
+  textLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
+  textBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -825,140 +843,141 @@ extension CustomPhraseDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'text',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'text',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textContains(String value, {bool caseSensitive = true}) {
+  textContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textMatches(String pattern, {bool caseSensitive = true}) {
+  textMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'text',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'text',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textIsEmpty() {
+  textIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'text', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      textIsNotEmpty() {
+  textIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'text', value: ''),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      updatedAtEqualTo(DateTime value) {
+  updatedAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'updatedAt', value: value),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      updatedAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  updatedAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      updatedAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  updatedAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterFilterCondition>
-      updatedAtBetween(
+  updatedAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'updatedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'updatedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -972,84 +991,84 @@ extension CustomPhraseDocQueryLinks
 extension CustomPhraseDocQuerySortBy
     on QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QSortBy> {
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByCreatedAt() {
+  sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByDisplayAsNotification() {
+  sortByDisplayAsNotification() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayAsNotification', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByDisplayAsNotificationDesc() {
+  sortByDisplayAsNotificationDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayAsNotification', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByDisplayOnHero() {
+  sortByDisplayOnHero() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayOnHero', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByDisplayOnHeroDesc() {
+  sortByDisplayOnHeroDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayOnHero', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByIsActive() {
+  sortByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByIsActiveDesc() {
+  sortByIsActiveDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByPhraseId() {
+  sortByPhraseId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'phraseId', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByPhraseIdDesc() {
+  sortByPhraseIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'phraseId', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByScheduleJson() {
+  sortByScheduleJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByScheduleJsonDesc() {
+  sortByScheduleJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.desc);
     });
@@ -1062,21 +1081,21 @@ extension CustomPhraseDocQuerySortBy
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByTextDesc() {
+  sortByTextDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByUpdatedAt() {
+  sortByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      sortByUpdatedAtDesc() {
+  sortByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
@@ -1086,42 +1105,42 @@ extension CustomPhraseDocQuerySortBy
 extension CustomPhraseDocQuerySortThenBy
     on QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QSortThenBy> {
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByCreatedAt() {
+  thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByDisplayAsNotification() {
+  thenByDisplayAsNotification() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayAsNotification', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByDisplayAsNotificationDesc() {
+  thenByDisplayAsNotificationDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayAsNotification', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByDisplayOnHero() {
+  thenByDisplayOnHero() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayOnHero', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByDisplayOnHeroDesc() {
+  thenByDisplayOnHeroDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'displayOnHero', Sort.desc);
     });
@@ -1140,42 +1159,42 @@ extension CustomPhraseDocQuerySortThenBy
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByIsActive() {
+  thenByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByIsActiveDesc() {
+  thenByIsActiveDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isActive', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByPhraseId() {
+  thenByPhraseId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'phraseId', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByPhraseIdDesc() {
+  thenByPhraseIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'phraseId', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByScheduleJson() {
+  thenByScheduleJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByScheduleJsonDesc() {
+  thenByScheduleJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.desc);
     });
@@ -1188,21 +1207,21 @@ extension CustomPhraseDocQuerySortThenBy
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByTextDesc() {
+  thenByTextDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.desc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByUpdatedAt() {
+  thenByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QAfterSortBy>
-      thenByUpdatedAtDesc() {
+  thenByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
@@ -1212,56 +1231,58 @@ extension CustomPhraseDocQuerySortThenBy
 extension CustomPhraseDocQueryWhereDistinct
     on QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct> {
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByDisplayAsNotification() {
+  distinctByDisplayAsNotification() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'displayAsNotification');
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByDisplayOnHero() {
+  distinctByDisplayOnHero() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'displayOnHero');
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByIsActive() {
+  distinctByIsActive() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isActive');
     });
   }
 
-  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct> distinctByPhraseId(
-      {bool caseSensitive = true}) {
+  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct> distinctByPhraseId({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'phraseId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByScheduleJson({bool caseSensitive = true}) {
+  distinctByScheduleJson({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'scheduleJson', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct> distinctByText(
-      {bool caseSensitive = true}) {
+  QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct> distinctByText({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'text', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<CustomPhraseDoc, CustomPhraseDoc, QDistinct>
-      distinctByUpdatedAt() {
+  distinctByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'updatedAt');
     });
@@ -1277,21 +1298,21 @@ extension CustomPhraseDocQueryProperty
   }
 
   QueryBuilder<CustomPhraseDoc, DateTime, QQueryOperations>
-      createdAtProperty() {
+  createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
     });
   }
 
   QueryBuilder<CustomPhraseDoc, bool, QQueryOperations>
-      displayAsNotificationProperty() {
+  displayAsNotificationProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'displayAsNotification');
     });
   }
 
   QueryBuilder<CustomPhraseDoc, bool, QQueryOperations>
-      displayOnHeroProperty() {
+  displayOnHeroProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'displayOnHero');
     });
@@ -1310,7 +1331,7 @@ extension CustomPhraseDocQueryProperty
   }
 
   QueryBuilder<CustomPhraseDoc, String, QQueryOperations>
-      scheduleJsonProperty() {
+  scheduleJsonProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'scheduleJson');
     });
@@ -1323,7 +1344,7 @@ extension CustomPhraseDocQueryProperty
   }
 
   QueryBuilder<CustomPhraseDoc, DateTime, QQueryOperations>
-      updatedAtProperty() {
+  updatedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'updatedAt');
     });

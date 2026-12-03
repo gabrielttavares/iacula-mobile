@@ -7,7 +7,7 @@ part of 'prayer_intention_entry_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetPrayerIntentionEntryDocCollection on Isar {
   IsarCollection<PrayerIntentionEntryDoc> get prayerIntentionEntryDocs =>
@@ -18,11 +18,7 @@ const PrayerIntentionEntryDocSchema = CollectionSchema(
   name: r'PrayerIntentionEntryDoc',
   id: 2039956879770286634,
   properties: {
-    r'body': PropertySchema(
-      id: 0,
-      name: r'body',
-      type: IsarType.string,
-    ),
+    r'body': PropertySchema(id: 0, name: r'body', type: IsarType.string),
     r'createdAt': PropertySchema(
       id: 1,
       name: r'createdAt',
@@ -33,16 +29,8 @@ const PrayerIntentionEntryDocSchema = CollectionSchema(
       name: r'deletedAt',
       type: IsarType.dateTime,
     ),
-    r'entryId': PropertySchema(
-      id: 3,
-      name: r'entryId',
-      type: IsarType.string,
-    ),
-    r'isDirty': PropertySchema(
-      id: 4,
-      name: r'isDirty',
-      type: IsarType.bool,
-    ),
+    r'entryId': PropertySchema(id: 3, name: r'entryId', type: IsarType.string),
+    r'isDirty': PropertySchema(id: 4, name: r'isDirty', type: IsarType.bool),
     r'lastSyncedAt': PropertySchema(
       id: 5,
       name: r'lastSyncedAt',
@@ -58,22 +46,15 @@ const PrayerIntentionEntryDocSchema = CollectionSchema(
       name: r'scheduleJson',
       type: IsarType.string,
     ),
-    r'title': PropertySchema(
-      id: 8,
-      name: r'title',
-      type: IsarType.string,
-    ),
+    r'title': PropertySchema(id: 8, name: r'title', type: IsarType.string),
     r'updatedAt': PropertySchema(
       id: 9,
       name: r'updatedAt',
       type: IsarType.dateTime,
     ),
-    r'userId': PropertySchema(
-      id: 10,
-      name: r'userId',
-      type: IsarType.string,
-    )
+    r'userId': PropertySchema(id: 10, name: r'userId', type: IsarType.string),
   },
+
   estimateSize: _prayerIntentionEntryDocEstimateSize,
   serialize: _prayerIntentionEntryDocSerialize,
   deserialize: _prayerIntentionEntryDocDeserialize,
@@ -90,7 +71,7 @@ const PrayerIntentionEntryDocSchema = CollectionSchema(
           name: r'entryId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
     ),
     r'userId': IndexSchema(
@@ -103,16 +84,17 @@ const PrayerIntentionEntryDocSchema = CollectionSchema(
           name: r'userId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _prayerIntentionEntryDocGetId,
   getLinks: _prayerIntentionEntryDocGetLinks,
   attach: _prayerIntentionEntryDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _prayerIntentionEntryDocEstimateSize(
@@ -224,12 +206,16 @@ Id _prayerIntentionEntryDocGetId(PrayerIntentionEntryDoc object) {
 }
 
 List<IsarLinkBase<dynamic>> _prayerIntentionEntryDocGetLinks(
-    PrayerIntentionEntryDoc object) {
+  PrayerIntentionEntryDoc object,
+) {
   return [];
 }
 
 void _prayerIntentionEntryDocAttach(
-    IsarCollection<dynamic> col, Id id, PrayerIntentionEntryDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  PrayerIntentionEntryDoc object,
+) {
   object.id = id;
 }
 
@@ -252,13 +238,15 @@ extension PrayerIntentionEntryDocByIndex
   }
 
   Future<List<PrayerIntentionEntryDoc?>> getAllByEntryId(
-      List<String> entryIdValues) {
+    List<String> entryIdValues,
+  ) {
     final values = entryIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'entryId', values);
   }
 
   List<PrayerIntentionEntryDoc?> getAllByEntryIdSync(
-      List<String> entryIdValues) {
+    List<String> entryIdValues,
+  ) {
     final values = entryIdValues.map((e) => [e]).toList();
     return getAllByIndexSync(r'entryId', values);
   }
@@ -285,8 +273,10 @@ extension PrayerIntentionEntryDocByIndex
     return putAllByIndex(r'entryId', objects);
   }
 
-  List<Id> putAllByEntryIdSync(List<PrayerIntentionEntryDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByEntryIdSync(
+    List<PrayerIntentionEntryDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'entryId', objects, saveLinks: saveLinks);
   }
 }
@@ -294,27 +284,37 @@ extension PrayerIntentionEntryDocByIndex
 extension PrayerIntentionEntryDocQueryWhereSort
     on QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QWhere> {
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterWhere>
-      anyId() {
+  anyId() {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(const IdWhereClause.any());
     });
   }
 }
 
-extension PrayerIntentionEntryDocQueryWhere on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QWhereClause> {
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> idEqualTo(Id id) {
+extension PrayerIntentionEntryDocQueryWhere
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QWhereClause
+        > {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> idNotEqualTo(Id id) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -336,8 +336,12 @@ extension PrayerIntentionEntryDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> idGreaterThan(Id id, {bool include = false}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -345,8 +349,12 @@ extension PrayerIntentionEntryDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> idLessThan(Id id, {bool include = false}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -354,186 +362,255 @@ extension PrayerIntentionEntryDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> idBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> entryIdEqualTo(String entryId) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  entryIdEqualTo(String entryId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'entryId',
-        value: [entryId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'entryId', value: [entryId]),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> entryIdNotEqualTo(String entryId) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  entryIdNotEqualTo(String entryId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'entryId',
-              lower: [],
-              upper: [entryId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'entryId',
-              lower: [entryId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'entryId',
+                lower: [],
+                upper: [entryId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'entryId',
+                lower: [entryId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'entryId',
-              lower: [entryId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'entryId',
-              lower: [],
-              upper: [entryId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'entryId',
+                lower: [entryId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'entryId',
+                lower: [],
+                upper: [entryId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> userIdIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  userIdIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'userId',
-        value: [null],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'userId', value: [null]),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> userIdIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  userIdIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'userId',
-        lower: [null],
-        includeLower: false,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'userId',
+          lower: [null],
+          includeLower: false,
+          upper: [],
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> userIdEqualTo(String? userId) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  userIdEqualTo(String? userId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'userId',
-        value: [userId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'userId', value: [userId]),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterWhereClause> userIdNotEqualTo(String? userId) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterWhereClause
+  >
+  userIdNotEqualTo(String? userId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'userId',
-              lower: [],
-              upper: [userId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'userId',
-              lower: [userId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'userId',
+                lower: [],
+                upper: [userId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'userId',
+                lower: [userId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'userId',
-              lower: [userId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'userId',
-              lower: [],
-              upper: [userId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'userId',
+                lower: [userId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'userId',
+                lower: [],
+                upper: [userId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 }
 
-extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QFilterCondition> {
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+extension PrayerIntentionEntryDocQueryFilter
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QFilterCondition
+        > {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyLessThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -541,267 +618,348 @@ extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'body',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'body',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      bodyContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'body',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'body',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      bodyMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'body',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'body',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyIsEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'body',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'body', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> bodyIsNotEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  bodyIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'body',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'body', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> createdAtEqualTo(DateTime value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> createdAtBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'deletedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'deletedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'deletedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'deletedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtEqualTo(DateTime? value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'deletedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'deletedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'deletedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'deletedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'deletedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'deletedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> deletedAtBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  deletedAtBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'deletedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'deletedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdLessThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -809,369 +967,484 @@ extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'entryId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'entryId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      entryIdContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'entryId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'entryId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      entryIdMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'entryId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'entryId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdIsEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'entryId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'entryId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> entryIdIsNotEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  entryIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'entryId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'entryId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> idEqualTo(Id value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> idBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> isDirtyEqualTo(bool value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  isDirtyEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isDirty',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isDirty', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'lastSyncedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'lastSyncedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'lastSyncedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'lastSyncedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtEqualTo(DateTime? value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'lastSyncedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'lastSyncedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'lastSyncedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'lastSyncedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'lastSyncedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'lastSyncedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> lastSyncedAtBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  lastSyncedAtBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'lastSyncedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'lastSyncedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'respondedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'respondedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'respondedAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'respondedAt'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtEqualTo(DateTime? value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'respondedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'respondedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'respondedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'respondedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'respondedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'respondedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> respondedAtBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  respondedAtBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'respondedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'respondedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'scheduleJson',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'scheduleJson'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'scheduleJson',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'scheduleJson'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonGreaterThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonLessThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonLessThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -1179,155 +1452,206 @@ extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'scheduleJson',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'scheduleJson',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      scheduleJsonContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'scheduleJson',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'scheduleJson',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      scheduleJsonMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'scheduleJson',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'scheduleJson',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonIsEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'scheduleJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'scheduleJson', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> scheduleJsonIsNotEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  scheduleJsonIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'scheduleJson',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'scheduleJson', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'title',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'title'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'title',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'title'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleGreaterThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleLessThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleLessThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -1335,211 +1659,277 @@ extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'title',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'title',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      titleContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'title',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'title',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      titleMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'title',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'title',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleIsEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'title',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'title', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> titleIsNotEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  titleIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'title',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'title', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> updatedAtEqualTo(DateTime value) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  updatedAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'updatedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> updatedAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  updatedAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> updatedAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  updatedAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> updatedAtBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  updatedAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'updatedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'updatedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdIsNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'userId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'userId'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdIsNotNull() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'userId',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'userId'),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdEqualTo(
-    String? value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdEqualTo(String? value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdGreaterThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdGreaterThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdLessThan(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdLessThan(
     String? value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdBetween(
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdBetween(
     String? lower,
     String? upper, {
     bool includeLower = true,
@@ -1547,506 +1937,555 @@ extension PrayerIntentionEntryDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'userId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'userId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      userIdContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'userId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'userId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-          QAfterFilterCondition>
-      userIdMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'userId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'userId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdIsEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'userId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'userId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc,
-      QAfterFilterCondition> userIdIsNotEmpty() {
+  QueryBuilder<
+    PrayerIntentionEntryDoc,
+    PrayerIntentionEntryDoc,
+    QAfterFilterCondition
+  >
+  userIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'userId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'userId', value: ''),
+      );
     });
   }
 }
 
-extension PrayerIntentionEntryDocQueryObject on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QFilterCondition> {}
+extension PrayerIntentionEntryDocQueryObject
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QFilterCondition
+        > {}
 
-extension PrayerIntentionEntryDocQueryLinks on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QFilterCondition> {}
+extension PrayerIntentionEntryDocQueryLinks
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QFilterCondition
+        > {}
 
 extension PrayerIntentionEntryDocQuerySortBy
     on QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QSortBy> {
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByBody() {
+  sortByBody() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'body', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByBodyDesc() {
+  sortByBodyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'body', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByCreatedAt() {
+  sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByDeletedAt() {
+  sortByDeletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deletedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByDeletedAtDesc() {
+  sortByDeletedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deletedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByEntryId() {
+  sortByEntryId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'entryId', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByEntryIdDesc() {
+  sortByEntryIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'entryId', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByIsDirty() {
+  sortByIsDirty() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isDirty', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByIsDirtyDesc() {
+  sortByIsDirtyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isDirty', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByLastSyncedAt() {
+  sortByLastSyncedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastSyncedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByLastSyncedAtDesc() {
+  sortByLastSyncedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastSyncedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByRespondedAt() {
+  sortByRespondedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'respondedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByRespondedAtDesc() {
+  sortByRespondedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'respondedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByScheduleJson() {
+  sortByScheduleJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByScheduleJsonDesc() {
+  sortByScheduleJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByTitle() {
+  sortByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByTitleDesc() {
+  sortByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByUpdatedAt() {
+  sortByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByUpdatedAtDesc() {
+  sortByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByUserId() {
+  sortByUserId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'userId', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      sortByUserIdDesc() {
+  sortByUserIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'userId', Sort.desc);
     });
   }
 }
 
-extension PrayerIntentionEntryDocQuerySortThenBy on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QSortThenBy> {
+extension PrayerIntentionEntryDocQuerySortThenBy
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QSortThenBy
+        > {
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByBody() {
+  thenByBody() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'body', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByBodyDesc() {
+  thenByBodyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'body', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByCreatedAt() {
+  thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByDeletedAt() {
+  thenByDeletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deletedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByDeletedAtDesc() {
+  thenByDeletedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deletedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByEntryId() {
+  thenByEntryId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'entryId', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByEntryIdDesc() {
+  thenByEntryIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'entryId', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenById() {
+  thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByIsDirty() {
+  thenByIsDirty() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isDirty', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByIsDirtyDesc() {
+  thenByIsDirtyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isDirty', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByLastSyncedAt() {
+  thenByLastSyncedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastSyncedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByLastSyncedAtDesc() {
+  thenByLastSyncedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastSyncedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByRespondedAt() {
+  thenByRespondedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'respondedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByRespondedAtDesc() {
+  thenByRespondedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'respondedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByScheduleJson() {
+  thenByScheduleJson() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByScheduleJsonDesc() {
+  thenByScheduleJsonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'scheduleJson', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByTitle() {
+  thenByTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByTitleDesc() {
+  thenByTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'title', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByUpdatedAt() {
+  thenByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByUpdatedAtDesc() {
+  thenByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByUserId() {
+  thenByUserId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'userId', Sort.asc);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QAfterSortBy>
-      thenByUserIdDesc() {
+  thenByUserIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'userId', Sort.desc);
     });
   }
 }
 
-extension PrayerIntentionEntryDocQueryWhereDistinct on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct> {
+extension PrayerIntentionEntryDocQueryWhereDistinct
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QDistinct
+        > {
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByBody({bool caseSensitive = true}) {
+  distinctByBody({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'body', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByDeletedAt() {
+  distinctByDeletedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'deletedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByEntryId({bool caseSensitive = true}) {
+  distinctByEntryId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'entryId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByIsDirty() {
+  distinctByIsDirty() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isDirty');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByLastSyncedAt() {
+  distinctByLastSyncedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'lastSyncedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByRespondedAt() {
+  distinctByRespondedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'respondedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByScheduleJson({bool caseSensitive = true}) {
+  distinctByScheduleJson({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'scheduleJson', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByTitle({bool caseSensitive = true}) {
+  distinctByTitle({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'title', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByUpdatedAt() {
+  distinctByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'updatedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QDistinct>
-      distinctByUserId({bool caseSensitive = true}) {
+  distinctByUserId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'userId', caseSensitive: caseSensitive);
     });
   }
 }
 
-extension PrayerIntentionEntryDocQueryProperty on QueryBuilder<
-    PrayerIntentionEntryDoc, PrayerIntentionEntryDoc, QQueryProperty> {
+extension PrayerIntentionEntryDocQueryProperty
+    on
+        QueryBuilder<
+          PrayerIntentionEntryDoc,
+          PrayerIntentionEntryDoc,
+          QQueryProperty
+        > {
   QueryBuilder<PrayerIntentionEntryDoc, int, QQueryOperations> idProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'id');
@@ -2054,77 +2493,77 @@ extension PrayerIntentionEntryDocQueryProperty on QueryBuilder<
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, String, QQueryOperations>
-      bodyProperty() {
+  bodyProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'body');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, DateTime, QQueryOperations>
-      createdAtProperty() {
+  createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, DateTime?, QQueryOperations>
-      deletedAtProperty() {
+  deletedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'deletedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, String, QQueryOperations>
-      entryIdProperty() {
+  entryIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'entryId');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, bool, QQueryOperations>
-      isDirtyProperty() {
+  isDirtyProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isDirty');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, DateTime?, QQueryOperations>
-      lastSyncedAtProperty() {
+  lastSyncedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'lastSyncedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, DateTime?, QQueryOperations>
-      respondedAtProperty() {
+  respondedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'respondedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, String?, QQueryOperations>
-      scheduleJsonProperty() {
+  scheduleJsonProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'scheduleJson');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, String?, QQueryOperations>
-      titleProperty() {
+  titleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'title');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, DateTime, QQueryOperations>
-      updatedAtProperty() {
+  updatedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'updatedAt');
     });
   }
 
   QueryBuilder<PrayerIntentionEntryDoc, String?, QQueryOperations>
-      userIdProperty() {
+  userIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'userId');
     });

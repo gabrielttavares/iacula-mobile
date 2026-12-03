@@ -4,7 +4,7 @@ import 'package:iacula_app/core/storage/isar/isar_store.dart';
 import 'package:iacula_app/core/storage/isar/premium_status_doc.dart';
 import 'package:iacula_app/features/premium/domain/entities/premium_status.dart';
 import 'package:iacula_app/features/premium/domain/repositories/premium_repository.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 final class IsarPremiumRepository implements PremiumRepository {
   IsarPremiumRepository({

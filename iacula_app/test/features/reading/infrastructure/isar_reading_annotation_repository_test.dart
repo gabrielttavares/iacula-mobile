@@ -9,7 +9,9 @@ import 'package:iacula_app/features/reading/domain/entities/reading_bookmark.dar
 import 'package:iacula_app/features/reading/domain/entities/reading_highlight.dart';
 import 'package:iacula_app/features/reading/domain/entities/reading_progress.dart';
 import 'package:iacula_app/features/reading/infrastructure/repositories/isar_reading_annotation_repository.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
+
+import '../../../support/isar_test_core.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -21,14 +23,7 @@ void main() {
     setUp(() async {
       if (!Platform.isMacOS) return;
 
-      await Isar.initializeIsarCore(
-        libraries: {
-          Abi.current(): p.join(
-            Directory.current.path,
-            'third_party/isar_flutter_libs/macos/libisar.dylib',
-          ),
-        },
-      );
+      await initializeIsarCoreForTests();
 
       tempDir = await Directory.systemTemp.createTemp('iacula-reading-test');
       isar = await Isar.open(
@@ -72,58 +67,64 @@ void main() {
       expect(highlights.first.endOffset, 12);
     });
 
-    test('saveBookmark replaces the previous bookmark for a document', () async {
-      if (!Platform.isMacOS) return;
+    test(
+      'saveBookmark replaces the previous bookmark for a document',
+      () async {
+        if (!Platform.isMacOS) return;
 
-      await repo.saveBookmark(
-        ReadingBookmark(
-          documentId: 'leituras:caminho:carater',
-          blockId: 'section-0-paragraph-0',
-          startOffset: 4,
-          label: 'Texto 1',
-          updatedAt: DateTime.utc(2026, 3, 14),
-        ),
-      );
-      await repo.saveBookmark(
-        ReadingBookmark(
-          documentId: 'leituras:caminho:carater',
-          blockId: 'section-0-paragraph-1',
-          startOffset: 2,
-          label: 'Texto 2',
-          updatedAt: DateTime.utc(2026, 3, 15),
-        ),
-      );
+        await repo.saveBookmark(
+          ReadingBookmark(
+            documentId: 'leituras:caminho:carater',
+            blockId: 'section-0-paragraph-0',
+            startOffset: 4,
+            label: 'Texto 1',
+            updatedAt: DateTime.utc(2026, 3, 14),
+          ),
+        );
+        await repo.saveBookmark(
+          ReadingBookmark(
+            documentId: 'leituras:caminho:carater',
+            blockId: 'section-0-paragraph-1',
+            startOffset: 2,
+            label: 'Texto 2',
+            updatedAt: DateTime.utc(2026, 3, 15),
+          ),
+        );
 
-      final bookmark = await repo.getBookmark('leituras:caminho:carater');
-      expect(bookmark, isNotNull);
-      expect(bookmark!.blockId, 'section-0-paragraph-1');
-      expect(bookmark.startOffset, 2);
-    });
+        final bookmark = await repo.getBookmark('leituras:caminho:carater');
+        expect(bookmark, isNotNull);
+        expect(bookmark!.blockId, 'section-0-paragraph-1');
+        expect(bookmark.startOffset, 2);
+      },
+    );
 
-    test('saveProgress replaces the previous progress for a document', () async {
-      if (!Platform.isMacOS) return;
+    test(
+      'saveProgress replaces the previous progress for a document',
+      () async {
+        if (!Platform.isMacOS) return;
 
-      await repo.saveProgress(
-        ReadingProgress(
-          documentId: 'meditation:med-1',
-          blockId: 'summary',
-          startOffset: 0,
-          updatedAt: DateTime.utc(2026, 3, 14),
-        ),
-      );
-      await repo.saveProgress(
-        ReadingProgress(
-          documentId: 'meditation:med-1',
-          blockId: 'section-0-paragraph-0',
-          startOffset: 6,
-          updatedAt: DateTime.utc(2026, 3, 15),
-        ),
-      );
+        await repo.saveProgress(
+          ReadingProgress(
+            documentId: 'meditation:med-1',
+            blockId: 'summary',
+            startOffset: 0,
+            updatedAt: DateTime.utc(2026, 3, 14),
+          ),
+        );
+        await repo.saveProgress(
+          ReadingProgress(
+            documentId: 'meditation:med-1',
+            blockId: 'section-0-paragraph-0',
+            startOffset: 6,
+            updatedAt: DateTime.utc(2026, 3, 15),
+          ),
+        );
 
-      final progress = await repo.getProgress('meditation:med-1');
-      expect(progress, isNotNull);
-      expect(progress!.blockId, 'section-0-paragraph-0');
-      expect(progress.startOffset, 6);
-    });
+        final progress = await repo.getProgress('meditation:med-1');
+        expect(progress, isNotNull);
+        expect(progress!.blockId, 'section-0-paragraph-0');
+        expect(progress.startOffset, 6);
+      },
+    );
   });
 }

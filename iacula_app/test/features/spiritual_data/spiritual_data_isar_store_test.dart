@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iacula_app/features/spiritual_data/infrastructure/storage/spiritual_data_encryption_key_provider.dart';
 import 'package:iacula_app/features/spiritual_data/infrastructure/storage/spiritual_data_isar_store.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 final class _FakeKeyProvider implements EncryptionKeyProvider {
   @override

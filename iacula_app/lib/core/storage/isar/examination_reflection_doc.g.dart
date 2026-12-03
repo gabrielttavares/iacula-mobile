@@ -7,7 +7,7 @@ part of 'examination_reflection_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetExaminationReflectionDocCollection on Isar {
   IsarCollection<ExaminationReflectionDoc> get examinationReflectionDocs =>
@@ -38,17 +38,14 @@ const ExaminationReflectionDocSchema = CollectionSchema(
       name: r'sortOrder',
       type: IsarType.long,
     ),
-    r'text': PropertySchema(
-      id: 4,
-      name: r'text',
-      type: IsarType.string,
-    ),
+    r'text': PropertySchema(id: 4, name: r'text', type: IsarType.string),
     r'updatedAt': PropertySchema(
       id: 5,
       name: r'updatedAt',
       type: IsarType.dateTime,
-    )
+    ),
   },
+
   estimateSize: _examinationReflectionDocEstimateSize,
   serialize: _examinationReflectionDocSerialize,
   deserialize: _examinationReflectionDocDeserialize,
@@ -65,16 +62,17 @@ const ExaminationReflectionDocSchema = CollectionSchema(
           name: r'reflectionId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _examinationReflectionDocGetId,
   getLinks: _examinationReflectionDocGetLinks,
   attach: _examinationReflectionDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _examinationReflectionDocEstimateSize(
@@ -149,12 +147,16 @@ Id _examinationReflectionDocGetId(ExaminationReflectionDoc object) {
 }
 
 List<IsarLinkBase<dynamic>> _examinationReflectionDocGetLinks(
-    ExaminationReflectionDoc object) {
+  ExaminationReflectionDoc object,
+) {
   return [];
 }
 
 void _examinationReflectionDocAttach(
-    IsarCollection<dynamic> col, Id id, ExaminationReflectionDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ExaminationReflectionDoc object,
+) {
   object.id = id;
 }
 
@@ -177,13 +179,15 @@ extension ExaminationReflectionDocByIndex
   }
 
   Future<List<ExaminationReflectionDoc?>> getAllByReflectionId(
-      List<String> reflectionIdValues) {
+    List<String> reflectionIdValues,
+  ) {
     final values = reflectionIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'reflectionId', values);
   }
 
   List<ExaminationReflectionDoc?> getAllByReflectionIdSync(
-      List<String> reflectionIdValues) {
+    List<String> reflectionIdValues,
+  ) {
     final values = reflectionIdValues.map((e) => [e]).toList();
     return getAllByIndexSync(r'reflectionId', values);
   }
@@ -202,46 +206,66 @@ extension ExaminationReflectionDocByIndex
     return putByIndex(r'reflectionId', object);
   }
 
-  Id putByReflectionIdSync(ExaminationReflectionDoc object,
-      {bool saveLinks = true}) {
+  Id putByReflectionIdSync(
+    ExaminationReflectionDoc object, {
+    bool saveLinks = true,
+  }) {
     return putByIndexSync(r'reflectionId', object, saveLinks: saveLinks);
   }
 
   Future<List<Id>> putAllByReflectionId(
-      List<ExaminationReflectionDoc> objects) {
+    List<ExaminationReflectionDoc> objects,
+  ) {
     return putAllByIndex(r'reflectionId', objects);
   }
 
-  List<Id> putAllByReflectionIdSync(List<ExaminationReflectionDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByReflectionIdSync(
+    List<ExaminationReflectionDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'reflectionId', objects, saveLinks: saveLinks);
   }
 }
 
-extension ExaminationReflectionDocQueryWhereSort on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QWhere> {
+extension ExaminationReflectionDocQueryWhereSort
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QWhere
+        > {
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterWhere>
-      anyId() {
+  anyId() {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(const IdWhereClause.any());
     });
   }
 }
 
-extension ExaminationReflectionDocQueryWhere on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QWhereClause> {
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> idEqualTo(Id id) {
+extension ExaminationReflectionDocQueryWhere
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QWhereClause
+        > {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> idNotEqualTo(Id id) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -263,8 +287,12 @@ extension ExaminationReflectionDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> idGreaterThan(Id id, {bool include = false}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -272,8 +300,12 @@ extension ExaminationReflectionDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> idLessThan(Id id, {bool include = false}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -281,231 +313,309 @@ extension ExaminationReflectionDocQueryWhere on QueryBuilder<
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> idBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> reflectionIdEqualTo(String reflectionId) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  reflectionIdEqualTo(String reflectionId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'reflectionId',
-        value: [reflectionId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(
+          indexName: r'reflectionId',
+          value: [reflectionId],
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterWhereClause> reflectionIdNotEqualTo(String reflectionId) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterWhereClause
+  >
+  reflectionIdNotEqualTo(String reflectionId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'reflectionId',
-              lower: [],
-              upper: [reflectionId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'reflectionId',
-              lower: [reflectionId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'reflectionId',
+                lower: [],
+                upper: [reflectionId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'reflectionId',
+                lower: [reflectionId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'reflectionId',
-              lower: [reflectionId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'reflectionId',
-              lower: [],
-              upper: [reflectionId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'reflectionId',
+                lower: [reflectionId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'reflectionId',
+                lower: [],
+                upper: [reflectionId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 }
 
-extension ExaminationReflectionDocQueryFilter on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QFilterCondition> {
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> createdAtEqualTo(DateTime value) {
+extension ExaminationReflectionDocQueryFilter
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QFilterCondition
+        > {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> createdAtBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> idEqualTo(Id value) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> idBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdLessThan(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -513,137 +623,180 @@ extension ExaminationReflectionDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'reflectionId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'reflectionId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      reflectionIdContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'reflectionId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'reflectionId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      reflectionIdMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'reflectionId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'reflectionId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdIsEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'reflectionId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'reflectionId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> reflectionIdIsNotEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  reflectionIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'reflectionId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'reflectionId', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleGreaterThan(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleLessThan(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -651,193 +804,251 @@ extension ExaminationReflectionDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'sectionTitle',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'sectionTitle',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      sectionTitleContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'sectionTitle',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'sectionTitle',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      sectionTitleMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'sectionTitle',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'sectionTitle',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleIsEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'sectionTitle',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'sectionTitle', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sectionTitleIsNotEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sectionTitleIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'sectionTitle',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'sectionTitle', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sortOrderEqualTo(int value) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sortOrderEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'sortOrder',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'sortOrder', value: value),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sortOrderGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sortOrderGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'sortOrder',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'sortOrder',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sortOrderLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sortOrderLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'sortOrder',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'sortOrder',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> sortOrderBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  sortOrderBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'sortOrder',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'sortOrder',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textLessThan(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -845,387 +1056,456 @@ extension ExaminationReflectionDocQueryFilter on QueryBuilder<
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'text',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'text',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      textContains(String value, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-          QAfterFilterCondition>
-      textMatches(String pattern, {bool caseSensitive = true}) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'text',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'text',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textIsEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'text', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> textIsNotEmpty() {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  textIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'text', value: ''),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> updatedAtEqualTo(DateTime value) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  updatedAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'updatedAt', value: value),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> updatedAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  updatedAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> updatedAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  updatedAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'updatedAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'updatedAt',
+          value: value,
+        ),
+      );
     });
   }
 
-  QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc,
-      QAfterFilterCondition> updatedAtBetween(
+  QueryBuilder<
+    ExaminationReflectionDoc,
+    ExaminationReflectionDoc,
+    QAfterFilterCondition
+  >
+  updatedAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'updatedAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'updatedAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
 
-extension ExaminationReflectionDocQueryObject on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QFilterCondition> {}
+extension ExaminationReflectionDocQueryObject
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QFilterCondition
+        > {}
 
-extension ExaminationReflectionDocQueryLinks on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QFilterCondition> {}
+extension ExaminationReflectionDocQueryLinks
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QFilterCondition
+        > {}
 
-extension ExaminationReflectionDocQuerySortBy on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QSortBy> {
+extension ExaminationReflectionDocQuerySortBy
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QSortBy
+        > {
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByCreatedAt() {
+  sortByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByReflectionId() {
+  sortByReflectionId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'reflectionId', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByReflectionIdDesc() {
+  sortByReflectionIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'reflectionId', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortBySectionTitle() {
+  sortBySectionTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sectionTitle', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortBySectionTitleDesc() {
+  sortBySectionTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sectionTitle', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortBySortOrder() {
+  sortBySortOrder() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sortOrder', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortBySortOrderDesc() {
+  sortBySortOrderDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sortOrder', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByText() {
+  sortByText() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByTextDesc() {
+  sortByTextDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByUpdatedAt() {
+  sortByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      sortByUpdatedAtDesc() {
+  sortByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
   }
 }
 
-extension ExaminationReflectionDocQuerySortThenBy on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QSortThenBy> {
+extension ExaminationReflectionDocQuerySortThenBy
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QSortThenBy
+        > {
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByCreatedAt() {
+  thenByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenById() {
+  thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByReflectionId() {
+  thenByReflectionId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'reflectionId', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByReflectionIdDesc() {
+  thenByReflectionIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'reflectionId', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenBySectionTitle() {
+  thenBySectionTitle() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sectionTitle', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenBySectionTitleDesc() {
+  thenBySectionTitleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sectionTitle', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenBySortOrder() {
+  thenBySortOrder() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sortOrder', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenBySortOrderDesc() {
+  thenBySortOrderDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'sortOrder', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByText() {
+  thenByText() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByTextDesc() {
+  thenByTextDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'text', Sort.desc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByUpdatedAt() {
+  thenByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.asc);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QAfterSortBy>
-      thenByUpdatedAtDesc() {
+  thenByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
   }
 }
 
-extension ExaminationReflectionDocQueryWhereDistinct on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct> {
+extension ExaminationReflectionDocQueryWhereDistinct
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QDistinct
+        > {
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctByReflectionId({bool caseSensitive = true}) {
+  distinctByReflectionId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'reflectionId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctBySectionTitle({bool caseSensitive = true}) {
+  distinctBySectionTitle({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'sectionTitle', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctBySortOrder() {
+  distinctBySortOrder() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'sortOrder');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctByText({bool caseSensitive = true}) {
+  distinctByText({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'text', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, ExaminationReflectionDoc, QDistinct>
-      distinctByUpdatedAt() {
+  distinctByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'updatedAt');
     });
   }
 }
 
-extension ExaminationReflectionDocQueryProperty on QueryBuilder<
-    ExaminationReflectionDoc, ExaminationReflectionDoc, QQueryProperty> {
+extension ExaminationReflectionDocQueryProperty
+    on
+        QueryBuilder<
+          ExaminationReflectionDoc,
+          ExaminationReflectionDoc,
+          QQueryProperty
+        > {
   QueryBuilder<ExaminationReflectionDoc, int, QQueryOperations> idProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'id');
@@ -1233,42 +1513,42 @@ extension ExaminationReflectionDocQueryProperty on QueryBuilder<
   }
 
   QueryBuilder<ExaminationReflectionDoc, DateTime, QQueryOperations>
-      createdAtProperty() {
+  createdAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'createdAt');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, String, QQueryOperations>
-      reflectionIdProperty() {
+  reflectionIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'reflectionId');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, String, QQueryOperations>
-      sectionTitleProperty() {
+  sectionTitleProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'sectionTitle');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, int, QQueryOperations>
-      sortOrderProperty() {
+  sortOrderProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'sortOrder');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, String, QQueryOperations>
-      textProperty() {
+  textProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'text');
     });
   }
 
   QueryBuilder<ExaminationReflectionDoc, DateTime, QQueryOperations>
-      updatedAtProperty() {
+  updatedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'updatedAt');
     });

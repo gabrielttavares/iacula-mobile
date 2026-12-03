@@ -1,12 +1,12 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iacula_app/core/storage/isar/examination_reflection_doc.dart';
 import 'package:iacula_app/features/examination/domain/entities/examination_reflection_item.dart';
 import 'package:iacula_app/features/examination/infrastructure/repositories/isar_examination_reflection_repository.dart';
-import 'package:isar/isar.dart';
-import 'package:path/path.dart' as p;
+import 'package:isar_community/isar.dart';
+
+import '../../../support/isar_test_core.dart';
 
 const _defaultSeedJson = '''
 [
@@ -27,14 +27,7 @@ void main() {
     setUp(() async {
       if (!Platform.isMacOS) return;
 
-      await Isar.initializeIsarCore(
-        libraries: {
-          Abi.current(): p.join(
-            Directory.current.path,
-            'third_party/isar_flutter_libs/macos/libisar.dylib',
-          ),
-        },
-      );
+      await initializeIsarCoreForTests();
 
       tempDir = await Directory.systemTemp.createTemp('iacula-exam-reflection');
       isar = await Isar.open(

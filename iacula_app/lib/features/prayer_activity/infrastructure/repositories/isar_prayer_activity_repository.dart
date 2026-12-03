@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../../../../core/storage/isar/isar_store.dart';
 import '../../../../core/storage/isar/prayer_activity_doc.dart';

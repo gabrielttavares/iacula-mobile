@@ -7,7 +7,7 @@ part of 'liturgical_day_doc.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetLiturgicalDayDocCollection on Isar {
   IsarCollection<LiturgicalDayDoc> get liturgicalDayDocs => this.collection();
@@ -17,17 +17,10 @@ const LiturgicalDayDocSchema = CollectionSchema(
   name: r'LiturgicalDayDoc',
   id: -3676289280324338396,
   properties: {
-    r'dateKey': PropertySchema(
-      id: 0,
-      name: r'dateKey',
-      type: IsarType.string,
-    ),
-    r'season': PropertySchema(
-      id: 1,
-      name: r'season',
-      type: IsarType.string,
-    )
+    r'dateKey': PropertySchema(id: 0, name: r'dateKey', type: IsarType.string),
+    r'season': PropertySchema(id: 1, name: r'season', type: IsarType.string),
   },
+
   estimateSize: _liturgicalDayDocEstimateSize,
   serialize: _liturgicalDayDocSerialize,
   deserialize: _liturgicalDayDocDeserialize,
@@ -44,16 +37,17 @@ const LiturgicalDayDocSchema = CollectionSchema(
           name: r'dateKey',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _liturgicalDayDocGetId,
   getLinks: _liturgicalDayDocGetLinks,
   attach: _liturgicalDayDocAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _liturgicalDayDocEstimateSize(
@@ -115,7 +109,10 @@ List<IsarLinkBase<dynamic>> _liturgicalDayDocGetLinks(LiturgicalDayDoc object) {
 }
 
 void _liturgicalDayDocAttach(
-    IsarCollection<dynamic> col, Id id, LiturgicalDayDoc object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  LiturgicalDayDoc object,
+) {
   object.id = id;
 }
 
@@ -168,8 +165,10 @@ extension LiturgicalDayDocByIndex on IsarCollection<LiturgicalDayDoc> {
     return putAllByIndex(r'dateKey', objects);
   }
 
-  List<Id> putAllByDateKeySync(List<LiturgicalDayDoc> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByDateKeySync(
+    List<LiturgicalDayDoc> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'dateKey', objects, saveLinks: saveLinks);
   }
 }
@@ -186,17 +185,15 @@ extension LiturgicalDayDocQueryWhereSort
 extension LiturgicalDayDocQueryWhere
     on QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QWhereClause> {
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause> idEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -219,7 +216,7 @@ extension LiturgicalDayDocQueryWhere
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -228,7 +225,7 @@ extension LiturgicalDayDocQueryWhere
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause>
-      idLessThan(Id id, {bool include = false}) {
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -243,56 +240,65 @@ extension LiturgicalDayDocQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause>
-      dateKeyEqualTo(String dateKey) {
+  dateKeyEqualTo(String dateKey) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'dateKey',
-        value: [dateKey],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'dateKey', value: [dateKey]),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterWhereClause>
-      dateKeyNotEqualTo(String dateKey) {
+  dateKeyNotEqualTo(String dateKey) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'dateKey',
-              lower: [],
-              upper: [dateKey],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'dateKey',
-              lower: [dateKey],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'dateKey',
+                lower: [],
+                upper: [dateKey],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'dateKey',
+                lower: [dateKey],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'dateKey',
-              lower: [dateKey],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'dateKey',
-              lower: [],
-              upper: [dateKey],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'dateKey',
+                lower: [dateKey],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'dateKey',
+                lower: [],
+                upper: [dateKey],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -301,53 +307,56 @@ extension LiturgicalDayDocQueryWhere
 extension LiturgicalDayDocQueryFilter
     on QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QFilterCondition> {
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  dateKeyEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyLessThan(
+  dateKeyGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyBetween(
+  dateKeyLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
+  dateKeyBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -355,191 +364,195 @@ extension LiturgicalDayDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dateKey',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dateKey',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  dateKeyStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  dateKeyEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyContains(String value, {bool caseSensitive = true}) {
+  dateKeyContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'dateKey',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'dateKey',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyMatches(String pattern, {bool caseSensitive = true}) {
+  dateKeyMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'dateKey',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'dateKey',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyIsEmpty() {
+  dateKeyIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dateKey',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dateKey', value: ''),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      dateKeyIsNotEmpty() {
+  dateKeyIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'dateKey',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'dateKey', value: ''),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  seasonEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonLessThan(
+  seasonGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonBetween(
+  seasonLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
+  seasonBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -547,84 +560,86 @@ extension LiturgicalDayDocQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'season',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'season',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  seasonStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  seasonEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonContains(String value, {bool caseSensitive = true}) {
+  seasonContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'season',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'season',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonMatches(String pattern, {bool caseSensitive = true}) {
+  seasonMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'season',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'season',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonIsEmpty() {
+  seasonIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'season',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'season', value: ''),
+      );
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterFilterCondition>
-      seasonIsNotEmpty() {
+  seasonIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'season',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'season', value: ''),
+      );
     });
   }
 }
@@ -638,28 +653,28 @@ extension LiturgicalDayDocQueryLinks
 extension LiturgicalDayDocQuerySortBy
     on QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QSortBy> {
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      sortByDateKey() {
+  sortByDateKey() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'dateKey', Sort.asc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      sortByDateKeyDesc() {
+  sortByDateKeyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'dateKey', Sort.desc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      sortBySeason() {
+  sortBySeason() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'season', Sort.asc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      sortBySeasonDesc() {
+  sortBySeasonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'season', Sort.desc);
     });
@@ -669,14 +684,14 @@ extension LiturgicalDayDocQuerySortBy
 extension LiturgicalDayDocQuerySortThenBy
     on QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QSortThenBy> {
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      thenByDateKey() {
+  thenByDateKey() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'dateKey', Sort.asc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      thenByDateKeyDesc() {
+  thenByDateKeyDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'dateKey', Sort.desc);
     });
@@ -689,21 +704,21 @@ extension LiturgicalDayDocQuerySortThenBy
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      thenBySeason() {
+  thenBySeason() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'season', Sort.asc);
     });
   }
 
   QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QAfterSortBy>
-      thenBySeasonDesc() {
+  thenBySeasonDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'season', Sort.desc);
     });
@@ -712,15 +727,16 @@ extension LiturgicalDayDocQuerySortThenBy
 
 extension LiturgicalDayDocQueryWhereDistinct
     on QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QDistinct> {
-  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QDistinct> distinctByDateKey(
-      {bool caseSensitive = true}) {
+  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QDistinct>
+  distinctByDateKey({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'dateKey', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QDistinct> distinctBySeason(
-      {bool caseSensitive = true}) {
+  QueryBuilder<LiturgicalDayDoc, LiturgicalDayDoc, QDistinct> distinctBySeason({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'season', caseSensitive: caseSensitive);
     });

@@ -4,7 +4,7 @@ import 'package:iacula_app/core/storage/isar/favorite_item_doc.dart';
 import 'package:iacula_app/core/storage/isar/isar_store.dart';
 import 'package:iacula_app/features/favorites/domain/entities/favorite_item.dart';
 import 'package:iacula_app/features/favorites/domain/repositories/favorite_repository.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 final class IsarFavoriteRepository implements FavoriteRepository {
   IsarFavoriteRepository({
